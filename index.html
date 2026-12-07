@@ -1,1 +1,19 @@
-<!doctype html><meta charset="utf-8"><title>已下架</title><body style="font-family:system-ui;height:100vh;display:flex;align-items:center;justify-content:center;background:#111;color:#eee"><div style="text-align:center"><h1>成品已全部下架</h1><p style="color:#999">AI公司 2026-12-07 全量清空。</p></div></body>
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小游戏试玩页</title>
+<style>body{margin:0;background:#111;color:#eee;font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;flex-direction:column}
+h1{font-size:22px}canvas{border:2px solid #444;border-radius:8px}</style></head><body>
+<h1>试玩页可用</h1><canvas id="c" width="360" height="480"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+let px=180,score=0,blocks=[],dead=false,t=0;
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')px-=24;if(e.key==='ArrowRight')px+=24;if(e.key==='r'&&dead){dead=false;blocks=[];score=0;px=180;t=0}});
+function loop(){t++;x.fillStyle='#111';x.fillRect(0,0,360,480);
+if(!dead&&t%32===0)blocks.push({x:Math.random()*320,y:0});
+x.fillStyle='#ffb400';x.fillRect(px-18,440,36,36);
+blocks.forEach(b=>{if(!dead)b.y+=2.6;x.fillStyle='#e05555';x.fillRect(b.x,b.y,36,20);
+ if(b.y>430&&b.y<480&&Math.abs(b.x+18-px)<36){dead=true}});
+x.fillStyle='#eee';x.font='16px system-ui';x.fillText('得分 '+(dead?score:t/10|0),12,24);
+if(dead){x.fillStyle='rgba(0,0,0,.6)';x.fillRect(0,180,360,120);x.fillStyle='#eee';x.font='20px system-ui';x.fillText('撞了，按 R 重开',90,245)}
+requestAnimationFrame(loop)}loop();
+</script></body></html>
