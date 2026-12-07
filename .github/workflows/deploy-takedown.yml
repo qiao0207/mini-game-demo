@@ -1,0 +1,30 @@
+name: deploy-takedown
+on:
+  push:
+    branches: [gh-pages, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 写下架占位页
+        run: |
+          mkdir -p site
+          printf '<!DOCTYPE html><html lang="zh"><head><meta charset="UTF-8"><title>旧款已下架</title></head><body><p>旧款已按令全部下架，不再恢复。新款制作中。</p></body></html>' > site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
